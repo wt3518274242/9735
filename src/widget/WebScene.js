@@ -24,7 +24,7 @@ class WebScene extends PureComponent<Props, State> {
 
   static navigationOptions = ({ navigation }: any) => ({
     headerStyle: { backgroundColor: 'white' },
-    title: navigation.state.params.title,
+    title: navigation.state.params?.title || '加载中',
   })
 
   constructor(props: Props) {
@@ -56,7 +56,7 @@ class WebScene extends PureComponent<Props, State> {
   }
 
   onLoadEnd(e: any) {
-    if (e.nativeEvent.title.length > 0) {
+    if (e.nativeEvent.title && e.nativeEvent.title.length > 0) {
       this.props.navigation.setParams({ title: e.nativeEvent.title })
     }
   }
