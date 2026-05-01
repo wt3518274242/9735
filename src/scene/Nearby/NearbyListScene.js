@@ -84,9 +84,10 @@ class NearbyListScene extends PureComponent<Props, State> {
       this.setState({ refreshState: RefreshState.FooterRefreshing })
       let dataList = await this.requestData()
 
+      const newData = [...this.state.data, ...dataList]
       this.setState({
-        data: [...this.state.data, ...dataList],
-        refreshState: this.state.data.length > 30 ? RefreshState.NoMoreData : RefreshState.Idle,
+        data: newData,
+        refreshState: newData.length > 30 ? RefreshState.NoMoreData : RefreshState.Idle,
       })
     } catch (error) {
       this.setState({
@@ -103,7 +104,7 @@ class NearbyListScene extends PureComponent<Props, State> {
         onSelected={(index) => {
           if (index != this.state.typeIndex) {
             this.setState({ typeIndex: index })
-            this.requestData()
+            this.requestFirstPage()
           }
         }}
       />
